@@ -1,0 +1,74 @@
+erDiagram
+    users ||--o{ komentar : "menulis"
+    film ||--o{ komentar : "dikomentari"
+    users ||--o{ permintaan_sinopsis : "mengajukan"
+    film ||--o| rekomendasi : "direkomendasikan"
+    film ||--o{ film_genre : ""
+    genre ||--o{ film_genre : ""
+    film ||--o{ film_pemeran : ""
+    pemeran ||--o{ film_pemeran : ""
+
+    users {
+        int id_user PK
+        varchar nama_lengkap
+        varchar username UK
+        varchar email UK
+        varchar password
+        enum role "admin / user"
+        datetime tanggal_daftar
+    }
+    film {
+        int id_film PK
+        varchar judul
+        smallint tahun_rilis
+        smallint durasi
+        decimal rating
+        varchar sutradara
+        text sinopsis
+        longtext alur_cerita
+        varchar poster
+        int jumlah_dilihat
+        datetime tanggal_ditambahkan
+    }
+    genre {
+        int id_genre PK
+        varchar nama_genre UK
+    }
+    film_genre {
+        int id_film PK,FK
+        int id_genre PK,FK
+    }
+    pemeran {
+        int id_pemeran PK
+        varchar nama_pemeran
+        varchar foto
+        text biografi
+    }
+    film_pemeran {
+        int id_film PK,FK
+        int id_pemeran PK,FK
+        varchar nama_karakter
+    }
+    komentar {
+        int id_komentar PK
+        int id_user FK
+        int id_film FK
+        text isi_komentar
+        datetime tanggal_komentar
+    }
+    permintaan_sinopsis {
+        int id_permintaan PK
+        int id_user FK
+        varchar judul_film
+        smallint tahun_rilis
+        text keterangan
+        enum status "Menunggu / Diproses / Selesai"
+        datetime tanggal_permintaan
+    }
+    rekomendasi {
+        int id_rekomendasi PK
+        int id_film FK,UK
+        int urutan
+        varchar catatan
+        datetime tanggal_ditambahkan
+    }
